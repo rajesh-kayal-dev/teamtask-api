@@ -1,58 +1,256 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# TeamTask API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A RESTful Task Management API built with **Laravel 13**, **PHP**, **MySQL**, and **Laravel Sanctum**.
 
-## About Laravel
+TeamTask helps users manage projects and their tasks through structured API endpoints. It includes CRUD operations, input validation, authentication, database relationships, and API resource responses.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- User authentication using Laravel Sanctum
+- Project CRUD operations
+- Task CRUD operations
+- Project and Task relationships
+- Request validation
+- API Resources for structured responses
+- Task pagination
+- Proper HTTP status codes and error responses
+- Database migrations, factories, and seeders
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Tech Stack
 
-## Learning Laravel
+| Technology | Purpose |
+|---|---|
+| PHP | Backend language |
+| Laravel 13 | Backend framework |
+| MySQL | Database |
+| Laravel Sanctum | API authentication |
+| Eloquent ORM | Database operations |
+| Laravel API Resources | API response formatting |
+| Postman | API testing |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Project Structure
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```text
+teamtask/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/Api/
+│   │   └── Resources/
+│   └── Models/
+├── database/
+│   ├── migrations/
+│   ├── factories/
+│   └── seeders/
+├── routes/
+│   └── api.php
+├── tests/
+├── .env.example
+├── composer.json
+└── README.md
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Getting Started
 
-## Contributing
+### 1. Clone the Repository
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+git clone <YOUR_REPOSITORY_URL>
+cd teamtask
+```
 
-## Code of Conduct
+### 2. Install Dependencies
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+composer install
+```
 
-## Security Vulnerabilities
+### 3. Configure Environment
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+cp .env.example .env
+```
 
-## License
+Generate the application key:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan key:generate
+```
+
+### 4. Configure Database
+
+Update your `.env` file with your database credentials:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=teamtask
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Create the `teamtask` database in MySQL.
+
+### 5. Run Migrations
+
+```bash
+php artisan migrate
+```
+
+To add sample data:
+
+```bash
+php artisan db:seed
+```
+
+### 6. Start the Server
+
+```bash
+php artisan serve
+```
+
+API base URL:
+
+```text
+http://127.0.0.1:8000/api
+```
+
+## API Endpoints
+
+### Authentication
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/register` | Register a new user |
+| POST | `/login` | Login user |
+| POST | `/logout` | Logout authenticated user |
+
+### Projects
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/projects` | Get all projects |
+| POST | `/projects` | Create a project |
+| GET | `/projects/{id}` | Get project details with tasks |
+| PUT | `/projects/{id}` | Update a project |
+| DELETE | `/projects/{id}` | Delete a project |
+
+### Tasks
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/tasks` | Get all tasks with pagination |
+| POST | `/tasks` | Create a task |
+| GET | `/tasks/{id}` | Get task details |
+| PUT | `/tasks/{id}` | Update a task |
+| DELETE | `/tasks/{id}` | Delete a task |
+
+## Example API Requests
+
+### Create a Project
+
+**POST** `/api/projects`
+
+```json
+{
+  "name": "Website Development",
+  "description": "Develop a company website",
+  "status": "pending"
+}
+```
+
+### Create a Task
+
+**POST** `/api/tasks`
+
+```json
+{
+  "project_id": 1,
+  "title": "Create Login API",
+  "description": "Implement user login functionality",
+  "status": "pending"
+}
+```
+
+### Example Response
+
+```json
+{
+  "message": "Project created successfully",
+  "data": {
+    "id": 1,
+    "name": "Website Development",
+    "description": "Develop a company website",
+    "status": "pending"
+  }
+}
+```
+
+## Database Relationships
+
+- A Project can have multiple Tasks.
+- A Task belongs to one Project.
+- Eloquent ORM manages these relationships.
+
+```text
+Project
+   |
+   | One-to-Many
+   |
+  Tasks
+```
+
+## Authentication
+
+TeamTask uses Laravel Sanctum for API token authentication.
+
+Authenticated API requests use the following header:
+
+```text
+Authorization: Bearer YOUR_ACCESS_TOKEN
+Accept: application/json
+```
+
+## Testing
+
+Run the test suite:
+
+```bash
+php artisan test
+```
+
+## Git Workflow
+
+This project follows a feature-based Git workflow.
+
+```text
+main
+  |
+develop
+  |
+feature branches
+```
+
+- `main`: Stable production-ready code.
+- `develop`: Integration branch for ongoing development.
+- `feature/*`: Individual feature development.
+- `fix/*`: Bug fixes.
+- `docs/*`: Documentation updates.
+
+Changes are integrated through Pull Requests and tested before merging.
+
+## Future Improvements
+
+- Role-based access control
+- User-specific project authorization
+- Advanced filtering and searching
+- More feature and API tests
+- API documentation with Swagger/OpenAPI
+- CI/CD using GitHub Actions
+
+## Author
+
+**Rajesh Kayal**
+
+- GitHub: https://github.com/rajesh-kayal-dev
+- LinkedIn: https://www.linkedin.com/in/rajesh110/
